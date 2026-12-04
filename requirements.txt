@@ -1,0 +1,7 @@
+# Runtime / deployment dependencies. Inference does not need PyTorch.
+numpy>=1.26
+opencv-python>=4.9
+onnxruntime>=1.17
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9

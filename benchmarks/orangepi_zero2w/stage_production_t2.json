@@ -1,0 +1,59 @@
+{
+  "device": "CPU",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "char_providers": [
+    "CPUExecutionProvider"
+  ],
+  "plate_model": "models/production/plate_det.onnx",
+  "char_model": "models/production/char_det.onnx",
+  "char_model_alt": null,
+  "plate_imgsz": 640,
+  "char_imgsz": 640,
+  "char_scales": [
+    640
+  ],
+  "images": 30,
+  "n": 30,
+  "plate_only": {
+    "mean_ms": 993.64,
+    "median_ms": 993.52,
+    "p95_ms": 996.75,
+    "min_ms": 991.4,
+    "max_ms": 996.91,
+    "fps": 1.01
+  },
+  "char_only": {
+    "mean_ms": 948.3,
+    "median_ms": 948.27,
+    "p95_ms": 949.87,
+    "min_ms": 945.38,
+    "max_ms": 951.01,
+    "fps": 1.05
+  },
+  "char_tta": {
+    "mean_ms": 1895.31,
+    "median_ms": 1895.27,
+    "p95_ms": 1899.04,
+    "min_ms": 1890.25,
+    "max_ms": 1900.45,
+    "fps": 0.53
+  },
+  "end_to_end": {
+    "mean_ms": 1941.94,
+    "median_ms": 1941.68,
+    "p95_ms": 1944.95,
+    "min_ms": 1938.9,
+    "max_ms": 1946.37,
+    "fps": 0.51
+  },
+  "end_to_end_tta": {
+    "mean_ms": 2888.95,
+    "median_ms": 2889.0,
+    "p95_ms": 2894.19,
+    "min_ms": 2883.77,
+    "max_ms": 2894.91,
+    "fps": 0.35
+  }
+}

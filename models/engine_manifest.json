@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-11-30T17:03:18Z",
+  "engine": {
+    "name": "saudiplate-engine",
+    "version": "1.0.0"
+  },
+  "project": {
+    "name": "SaudiPlate",
+    "version": "1.0.0"
+  },
+  "distribution": {
+    "format": "one-file executable",
+    "builders": [
+      "PyInstaller",
+      "Nuitka (ARM fallback)"
+    ],
+    "runtime": "CPython + ONNX Runtime CPU + OpenCV + NumPy",
+    "platforms": {
+      "windows-x64": "dist/saudiplate-engine.exe",
+      "linux-x64": "dist/saudiplate-engine",
+      "linux-arm64": "dist/saudiplate-engine-arm64"
+    }
+  },
+  "bundles": {
+    "production": {
+      "path": "models/production",
+      "plate_model": "plate_det.onnx",
+      "char_model": "char_det.onnx",
+      "input_size": 640,
+      "files": {
+        "plate_det.onnx": {
+          "exists": true,
+          "bytes": 6108971,
+          "sha256": "ee6444e5bc26385052508fde26553f31b761fceb235e9cecf7d923f4cb275679"
+        },
+        "char_det.onnx": {
+          "exists": true,
+          "bytes": 5622015,
+          "sha256": "d115c7ed030d769a23f5c6146fcaf71e90e27de3dbf63a47ecd9bdf3a202ac36"
+        },
+        "plate_classes.txt": {
+          "exists": true,
+          "bytes": 15,
+          "sha256": "5219a8ddd06984a6dab9f59742fd8247e5c24a2c75114dcc60a0539affea1510"
+        },
+        "char_classes.txt": {
+          "exists": true,
+          "bytes": 81,
+          "sha256": "f169d6e8c9a5d1fde8695cd649ca44a402e9b3716f0269c7f044e606f4786843"
+        }
+      },
+      "detector_classes": [
+        "license_plate"
+      ],
+      "character_classes": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "A",
+        "B",
+        "D",
+        "E",
+        "G",
+        "H",
+        "J",
+        "K",
+        "L",
+        "N",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "X",
+        "Z"
+      ]
+    },
+    "accuracy": {
+      "path": "models/accuracy",
+      "plate_model": "plate_det.onnx",
+      "char_model": "char_det.onnx",
+      "input_size": 640,
+      "files": {
+        "plate_det.onnx": {
+          "exists": true,
+          "bytes": 12773282,
+          "sha256": "e8d0f9a2bab77eb682d3e08555d013a6ffafadab222d9912b2695ba6f40faa5a"
+        },
+        "char_det.onnx": {
+          "exists": true,
+          "bytes": 12286322,
+          "sha256": "d447fbea5fa073718a2bafb26ee33f6a48f8a4b508ced3cafd0b83962da96fc9"
+        },
+        "plate_classes.txt": {
+          "exists": true,
+          "bytes": 15,
+          "sha256": "5219a8ddd06984a6dab9f59742fd8247e5c24a2c75114dcc60a0539affea1510"
+        },
+        "char_classes.txt": {
+          "exists": true,
+          "bytes": 81,
+          "sha256": "f169d6e8c9a5d1fde8695cd649ca44a402e9b3716f0269c7f044e606f4786843"
+        }
+      },
+      "detector_classes": [
+        "license_plate"
+      ],
+      "character_classes": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "A",
+        "B",
+        "D",
+        "E",
+        "G",
+        "H",
+        "J",
+        "K",
+        "L",
+        "N",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "X",
+        "Z"
+      ]
+    }
+  },
+  "class_order": {
+    "detector": [
+      "license_plate"
+    ],
+    "character": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "A",
+      "B",
+      "D",
+      "E",
+      "G",
+      "H",
+      "J",
+      "K",
+      "L",
+      "N",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "X",
+      "Z"
+    ]
+  },
+  "classes": {
+    "character_count": 27,
+    "detector_count": 1
+  },
+  "excluded_from_engine": [
+    "data/full/**",
+    "models/training/**",
+    "**/*.pt",
+    "**/*.pth",
+    "**/__pycache__/**"
+  ],
+  "license": "AGPL-3.0-only"
+}

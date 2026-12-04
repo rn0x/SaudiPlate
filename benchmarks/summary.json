@@ -1,0 +1,53 @@
+{
+  "hardware": "Intel Core i5-12450H, CPU execution provider, 4 threads",
+  "detector": {
+    "precision": 0.9845,
+    "recall": 0.9851,
+    "mAP50": 0.9867,
+    "mAP50_95": 0.7675,
+    "test_images": 839
+  },
+  "character_detector": {
+    "precision": 0.985,
+    "recall": 0.9859,
+    "mAP50": 0.9933,
+    "mAP50_95": 0.9025,
+    "test_images": 564
+  },
+  "reader_character_test": {
+    "exact_pct": 94.15,
+    "cer": 0.012,
+    "images": 564
+  },
+  "reader_full_scene": {
+    "exact_pct": 72.71,
+    "parse_valid_exact_pct": 84.49,
+    "cer": 0.0824,
+    "images": 839
+  },
+  "speed_cpu": {
+    "fp32_end_to_end_median_ms": 99.12,
+    "int8_end_to_end_median_ms": 64.74,
+    "int8_p95_ms": 69.88,
+    "int8_fps": 15.42
+  },
+  "speed_orangepi_zero2w": {
+    "hardware": "Orange Pi Zero 2W, Allwinner H618, 4x Cortex-A53, 4 threads, passive cooling",
+    "images": 30,
+    "int8_pipeline_median_ms": 1455.24,
+    "int8_pipeline_tta_median_ms": 2042.81,
+    "int8_full_reader_median_ms": 1442.76,
+    "int8_full_reader_p95_ms": 2612.05,
+    "int8_full_reader_fps": 0.65,
+    "fp32_pipeline_median_ms": 1898.99,
+    "fp32_full_reader_median_ms": 1908.85,
+    "fp32_full_reader_p95_ms": 3538.53,
+    "peak_thermal_c": 91.35
+  },
+  "training_seconds": {
+    "detector": 3253.2,
+    "character": 2882.9,
+    "total": 6136.1
+  },
+  "note": "Full-scene text is pseudo-GT and often truncated; the character-only test is the fair OCR comparison."
+}

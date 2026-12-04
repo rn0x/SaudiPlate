@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Deep emerald-to-night gradient. -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="108"
+                android:endY="108">
+                <item android:offset="0" android:color="#0B3D2E" />
+                <item android:offset="0.55" android:color="#052E16" />
+                <item android:offset="1" android:color="#020617" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft green glow behind the plate. -->
+    <path android:pathData="M54,50 m-44,0 a44,44 0 1,0 88,0 a44,44 0 1,0 -88,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="50"
+                android:gradientRadius="46">
+                <item android:offset="0" android:color="#3D22C55E" />
+                <item android:offset="1" android:color="#0022C55E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

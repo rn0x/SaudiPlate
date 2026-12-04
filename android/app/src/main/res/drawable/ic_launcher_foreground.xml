@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Scanning brackets: recognition / AI framing. -->
+    <path
+        android:pathData="M30,21 H21 V30"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M78,21 H87 V30"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M21,78 V87 H30"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M87,78 V87 H78"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Plate shadow, then the plate body. -->
+    <path
+        android:fillColor="#66000000"
+        android:pathData="M31,43 h50 a5,5 0 0 1 5,5 v20 a5,5 0 0 1 -5,5 h-50 a5,5 0 0 1 -5,-5 v-20 a5,5 0 0 1 5,-5 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,41 h50 a5,5 0 0 1 5,5 v20 a5,5 0 0 1 -5,5 h-50 a5,5 0 0 1 -5,-5 v-20 a5,5 0 0 1 5,-5 z" />
+
+    <!-- Dark green region strip with rounded left corners. -->
+    <path
+        android:fillColor="#0B3D2E"
+        android:pathData="M36,41 h5 v30 h-5 a5,5 0 0 1 -5,-5 v-20 a5,5 0 0 1 5,-5 z" />
+
+    <!-- Four digits. -->
+    <path
+        android:fillColor="#0B1220"
+        android:pathData="M45,47 h4.5 v18 h-4.5 z" />
+    <path
+        android:fillColor="#0B1220"
+        android:pathData="M52.5,47 h4.5 v18 h-4.5 z" />
+    <path
+        android:fillColor="#0B1220"
+        android:pathData="M60,47 h4.5 v18 h-4.5 z" />
+
+    <!-- Letters in a lighter green. -->
+    <path
+        android:fillColor="#047857"
+        android:pathData="M68.5,47 h4.5 v18 h-4.5 z" />
+    <path
+        android:fillColor="#047857"
+        android:pathData="M76,47 h4.5 v18 h-4.5 z" />
+
+    <!-- Camera lens integrated with the plate. -->
+    <path
+        android:fillColor="#04110A"
+        android:pathData="M82,72 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0" />
+    <path
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="2.6"
+        android:pathData="M82,72 m-9.2,0 a9.2,9.2 0 1,0 18.4,0 a9.2,9.2 0 1,0 -18.4,0" />
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M82,72 m-4.2,0 a4.2,4.2 0 1,0 8.4,0 a4.2,4.2 0 1,0 -8.4,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M79.6,69.6 m-1.5,0 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0" />
+</vector>

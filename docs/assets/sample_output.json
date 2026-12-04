@@ -1,0 +1,29 @@
+{
+  "image": "sample_03.jpg",
+  "plates": [
+    {
+      "latin": "7685GLD",
+      "digits": "7685",
+      "letters": "GLD",
+      "arabic": "ق ل د ٧٦٨٥",
+      "valid": true,
+      "confidence": 0.9329,
+      "reason": "ok",
+      "raw": "7685GLD",
+      "bbox": [
+        382.81,
+        363.55,
+        532.03,
+        444.78
+      ],
+      "plate_box": [
+        382.81,
+        363.55,
+        532.03,
+        444.78
+      ],
+      "plate_score": 0.8927,
+      "char_count": 7
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "split": "test",
+  "images": 839,
+  "exact": 610,
+  "exact_pct": 72.71,
+  "valid_images": 722,
+  "valid_exact": 610,
+  "valid_pct": 84.49,
+  "cer": 0.0824,
+  "note": "pseudo-GT from metadata char_text; not an independent human benchmark",
+  "data": "data/full/plate_det",
+  "models": "models/production/plate_det.onnx + models/production/char_det.onnx"
+}

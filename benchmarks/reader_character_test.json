@@ -1,0 +1,12 @@
+{
+  "split": "test",
+  "images": 564,
+  "exact": 531,
+  "exact_pct": 94.15,
+  "cer": 0.012,
+  "valid_images": 564,
+  "valid_exact": 531,
+  "valid_pct": 94.15,
+  "valid_cer": 0.012,
+  "data": "data/full/chars"
+}

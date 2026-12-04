@@ -1,0 +1,14 @@
+{
+  "model": "models/production/plate_det.onnx",
+  "imgsz": 640,
+  "data": "data/full/plate_det",
+  "split": "test",
+  "conf": 0.3,
+  "images": 839,
+  "gt": 839,
+  "tp": 827,
+  "fp": 40,
+  "fn": 12,
+  "recall": 0.9857,
+  "precision": 0.9539
+}

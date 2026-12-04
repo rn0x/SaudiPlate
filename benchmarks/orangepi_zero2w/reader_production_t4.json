@@ -1,0 +1,23 @@
+{
+  "models": "models/production",
+  "threads": 4,
+  "images": 30,
+  "n": 30,
+  "warmup": 2,
+  "full_reader": {
+    "mean_ms": 1541.21,
+    "median_ms": 1442.76,
+    "p95_ms": 2612.05,
+    "min_ms": 1414.3,
+    "max_ms": 2676.39,
+    "fps": 0.65
+  },
+  "plates_per_image": 1,
+  "thermal_before_c": 71.26,
+  "thermal_after_c": 89.24,
+  "thermal_max_c": 89.24,
+  "freq_before_mhz": 1416.0,
+  "freq_after_mhz": 1416.0,
+  "freq_min_mhz": 1416.0,
+  "freq_max_mhz": 1416.0
+}

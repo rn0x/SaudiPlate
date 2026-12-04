@@ -1,0 +1,66 @@
+{
+  "sample_01": {
+    "source_stem": "haraj_04ee0394785f8612",
+    "latin": "4311LRR",
+    "source": "haraj",
+    "image_width": 900,
+    "image_height": 1200,
+    "note": "Real source image from the local dataset; not synthetic. Review redistribution rights before publishing."
+  },
+  "sample_02": {
+    "source_stem": "haraj_237474f8a340f655",
+    "latin": "5387KSR",
+    "source": "haraj",
+    "image_width": 900,
+    "image_height": 599,
+    "note": "Real source image from the local dataset; not synthetic. Review redistribution rights before publishing."
+  },
+  "sample_03": {
+    "source_stem": "haraj_231db9c4e4eba8d8",
+    "latin": "7685GLD",
+    "source": "haraj",
+    "image_width": 900,
+    "image_height": 675,
+    "note": "Real source image from the local dataset; not synthetic. Review redistribution rights before publishing."
+  },
+  "sample_04": {
+    "source_stem": "haraj_0fd13efddd8149e2",
+    "latin": "5422KSD",
+    "source": "haraj",
+    "image_width": 900,
+    "image_height": 794,
+    "note": "Real source image from the local dataset; not synthetic. Review redistribution rights before publishing."
+  },
+  "sample_05": {
+    "source_stem": "haraj_46cea1a3080c8824",
+    "latin": "7009GHD",
+    "source": "haraj",
+    "image_width": 900,
+    "image_height": 1200,
+    "note": "Real source image from the local dataset; not synthetic. Review redistribution rights before publishing."
+  },
+  "sample_06": {
+    "source_stem": "haraj_350bbc057e9a640d",
+    "latin": "6561TSS",
+    "source": "haraj",
+    "image_width": 900,
+    "image_height": 1200,
+    "note": "Real source image from the local dataset; not synthetic. Review redistribution rights before publishing."
+  },
+  "sample_07": {
+    "source_stem": "haraj_1149a385fd21a5c0",
+    "latin": "5105ZHA",
+    "source": "haraj",
+    "image_width": 720,
+    "image_height": 1280,
+    "note": "Real source image from the local dataset; not synthetic. Review redistribution rights before publishing."
+  },
+  "sample_08": {
+    "source_stem": "haraj_2aa37760588307e0",
+    "latin": "5297XZR",
+    "source": "haraj",
+    "image_width": 900,
+    "image_height": 735,
+    "note": "Real source image from the local dataset; not synthetic. Review redistribution rights before publishing."
+  }
+}

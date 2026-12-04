@@ -1,0 +1,144 @@
+{
+  "version": "1.0.0",
+  "stages": {
+    "detector": {
+      "best_pt": "models/training/plate_detector.pt",
+      "best_onnx": "models/accuracy/plate_det.onnx",
+      "test_metrics": {
+        "metrics/precision(B)": 0.984514832450373,
+        "metrics/recall(B)": 0.9851172015884151,
+        "metrics/mAP50(B)": 0.986669609165333,
+        "metrics/mAP50-95(B)": 0.7674936599782333,
+        "fitness": 0.7674936599782333
+      },
+      "elapsed_seconds": 3253.2,
+      "epochs": 20,
+      "batch": 4,
+      "imgsz": 640
+    },
+    "chars": {
+      "best_pt": "models/training/char_detector.pt",
+      "best_onnx": "models/accuracy/char_det.onnx",
+      "test_metrics": {
+        "metrics/precision(B)": 0.9849935693606318,
+        "metrics/recall(B)": 0.9859063352708568,
+        "metrics/mAP50(B)": 0.9932833359772469,
+        "metrics/mAP50-95(B)": 0.902450749238876,
+        "fitness": 0.902450749238876
+      },
+      "elapsed_seconds": 2882.9,
+      "epochs": 25,
+      "batch": 4,
+      "imgsz": 640,
+      "resumed": true
+    }
+  },
+  "production_finetune": {
+    "train_seconds": 1442.3,
+    "epochs": 5,
+    "best_pt": "models/training/plate_detector.pt",
+    "note": "Short mixed-replay fine-tune. The replay corpus is not included in this release."
+  },
+  "onnx_sanity": {
+    "plate_fp32": {
+      "model": "models/accuracy/plate_det.onnx",
+      "imgsz": 640,
+      "data": "data/full/plate_det",
+      "split": "test",
+      "conf": 0.3,
+      "images": 839,
+      "gt": 839,
+      "tp": 828,
+      "fp": 40,
+      "fn": 11,
+      "recall": 0.9869,
+      "precision": 0.9539
+    },
+    "plate_int8": {
+      "model": "models/production/plate_det.onnx",
+      "imgsz": 640,
+      "data": "data/full/plate_det",
+      "split": "test",
+      "conf": 0.3,
+      "images": 839,
+      "gt": 839,
+      "tp": 827,
+      "fp": 40,
+      "fn": 12,
+      "recall": 0.9857,
+      "precision": 0.9539
+    }
+  },
+  "reader_eval": {
+    "character_test_fp32": {
+      "split": "test",
+      "images": 564,
+      "exact": 530,
+      "exact_pct": 93.97,
+      "cer": 0.0123,
+      "valid_images": 564,
+      "valid_exact": 530,
+      "valid_pct": 93.97,
+      "valid_cer": 0.0123
+    },
+    "character_test_int8": {
+      "split": "test",
+      "images": 564,
+      "exact": 531,
+      "exact_pct": 94.15,
+      "cer": 0.012,
+      "valid_images": 564,
+      "valid_exact": 531,
+      "valid_pct": 94.15,
+      "valid_cer": 0.012
+    }
+  },
+  "speed_cpu_i5_12450h_4threads": {
+    "fp32_end_to_end_median_ms": 99.12,
+    "int8_end_to_end_median_ms": 64.74,
+    "int8_p95_ms": 69.88,
+    "int8_fps": 15.42
+  },
+  "full_scene_pseudo": {
+    "fp32": {
+      "split": "test",
+      "images": 839,
+      "exact": 609,
+      "exact_pct": 72.59,
+      "valid_images": 722,
+      "valid_exact": 609,
+      "valid_pct": 84.35,
+      "cer": 0.0813,
+      "note": "pseudo-GT from metadata char_text; not an independent human benchmark",
+      "data": "data/full/plate_det"
+    },
+    "int8": {
+      "split": "test",
+      "images": 839,
+      "exact": 610,
+      "exact_pct": 72.71,
+      "valid_images": 722,
+      "valid_exact": 610,
+      "valid_pct": 84.49,
+      "cer": 0.0824,
+      "note": "pseudo-GT from metadata char_text; not an independent human benchmark",
+      "data": "data/full/plate_det"
+    },
+    "note": "pseudo-GT from metadata char_text; full-scene text is often truncated; char-only eval is the fair OCR number"
+  },
+  "recommended": {
+    "general_accuracy": {
+      "plate": "models/accuracy/plate_det.onnx",
+      "char": "models/accuracy/char_det.onnx",
+      "plate_imgsz": 640,
+      "char_imgsz": 640
+    },
+    "general_fast": {
+      "plate": "models/production/plate_det.onnx",
+      "char": "models/production/char_det.onnx",
+      "plate_imgsz": 640,
+      "char_imgsz": 640
+    }
+  },
+  "note": "Paths are project-relative. The production checkpoint is the shipped INT8 pair; the accuracy pair is the FP32 export."
+}

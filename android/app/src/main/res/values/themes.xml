@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.SaudiPlateAlpr" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">#0B1220</item>
+        <item name="android:fontFamily">@font/tajawal_regular</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
+    </style>
+
+    <style name="Theme.SaudiPlateAlpr.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#052E16</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_photo</item>
+        <item name="windowSplashScreenIconBackgroundColor">#07130C</item>
+        <item name="windowSplashScreenAnimationDuration">320</item>
+        <item name="postSplashScreenTheme">@style/Theme.SaudiPlateAlpr</item>
+    </style>
+</resources>

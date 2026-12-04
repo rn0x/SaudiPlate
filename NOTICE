@@ -1,0 +1,64 @@
+SaudiPlate
+Copyright (C) 2026 SaudiPlate Contributors
+
+This project is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, version 3 of the License.
+
+This project is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details.
+
+The complete license text is in LICENSE.
+
+THIRD-PARTY COMPONENTS
+----------------------
+- Ultralytics YOLOv8 and its training/export tooling are licensed under
+  AGPL-3.0 (or a separate commercial license from Ultralytics). The released
+  model weights were produced with this lineage.
+- ONNX Runtime is licensed under the MIT License.
+- OpenCV is licensed under the Apache License 2.0.
+- NumPy is licensed under the BSD 3-Clause License.
+- CPython is licensed under the Python Software Foundation License 2.0.
+- PyInstaller is licensed under GPL-2.0-or-later with a special exception that
+  permits packaging proprietary and differently licensed applications. The
+  bootloader exception does not change the AGPL status of this project.
+- FastAPI is licensed under the MIT License.
+- Uvicorn is licensed under the BSD 3-Clause License.
+- Pillow is licensed under the HPND License.
+- Matplotlib is licensed under a PSF-based license.
+- PyTorch and torchvision are licensed under BSD-style licenses.
+- ONNX is licensed under the Apache License 2.0.
+
+See docs/third_party_notices.md for the full list and links.
+
+STANDALONE ENGINE
+-----------------
+The one-file executable (saudiplate-engine) embeds CPython, ONNX Runtime CPU,
+OpenCV, NumPy, the model bundles, and the project code. It is a distribution of
+this AGPL-3.0-only program. If you redistribute the executable or run it as a
+network service, you must provide the corresponding source code and preserve
+this NOTICE, the LICENSE, and the third-party notices. The executable does not
+include data/full/, training checkpoints, or .pt files. Model weights embedded in
+the executable remain AGPL-3.0-only.
+
+DATA AND SAMPLE IMAGES
+----------------------
+The full training data under data/full/ is local-only and is not licensed or
+redistributed under the AGPL. It contains source-marketplace imagery and derived
+annotations. Review source rights, privacy, and applicable law before any
+redistribution.
+
+The real source images under data/samples/ and the figures in docs/assets/ are
+provided as documentation examples. They are not relicensed under the AGPL.
+Review source rights and privacy before publishing them.
+
+The project does not include the original mixed-replay corpus used for the
+production checkpoint. Retraining on the included data reproduces a strong
+specialist, not the exact production weights.
+
+TRADEMARKS
+----------
+"SaudiPlate" is a project name. Third-party names and marks belong to their
+respective owners. No endorsement is implied.

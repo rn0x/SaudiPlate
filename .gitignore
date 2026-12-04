@@ -1,0 +1,39 @@
+# Python
+.venv/
+venv/
+.gradle/
+android-sdk/.gradle/
+android-sdk/local.properties
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Local runs and review artefacts
+runs/
+*.log
+*.cache
+
+# Full training data is local-only and must not be published.
+data/full/*
+!data/full/README.md
+!data/full/dataset_summary.json
+data/raw/
+data/*.zip
+data/*.7z
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary model exports
+*.onnx.tmp
+*.pt.tmp
+
+# Local release signing secrets
+release-secrets/

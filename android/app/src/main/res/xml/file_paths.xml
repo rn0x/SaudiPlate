@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="sightings" path="sightings/" />
+    <cache-path name="cache" path="." />
+    <external-files-path name="external_sightings" path="Pictures/sightings/" />
+    <cache-path name="reports" path="reports/" />
+</paths>

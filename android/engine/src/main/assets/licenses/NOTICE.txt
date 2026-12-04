@@ -1,0 +1,60 @@
+SaudiPlate Android SDK
+Copyright (C) 2026 SaudiPlate Contributors
+
+This project is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, version 3 of the License.
+
+This project is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details.
+
+The complete license text is in LICENSE.
+
+ANDROID SDK
+-----------
+The Android library is a Kotlin/ONNX Runtime implementation of the Saudi plate
+reader. It bundles the production INT8 plate and character ONNX models and runs
+entirely on the device. It does not invoke Python, Termux, an external program,
+a server, or a cloud API.
+
+The Android AAR contains copies of this NOTICE, LICENSE, and
+THIRD_PARTY_NOTICES.md under assets/licenses/. The optional accuracy model
+bundle is not included in the AAR.
+
+THIRD-PARTY COMPONENTS
+----------------------
+- Ultralytics YOLOv8 and its training/export tooling are licensed under
+  AGPL-3.0 (or a separate commercial license from Ultralytics). The bundled
+  production model weights were produced with this lineage.
+- ONNX Runtime is licensed under the MIT License.
+- Kotlin, kotlinx-coroutines, AndroidX, CameraX, AppCompat, Material Components,
+  ConstraintLayout, Lifecycle, and Activity are licensed under Apache-2.0.
+- The desktop/Python project additionally uses OpenCV, NumPy, CPython, FastAPI,
+  Uvicorn, PyInstaller/Nuitka, PyTorch, ONNX, Pillow, Matplotlib, and pytest.
+  Those components are not part of the Android AAR.
+
+See THIRD_PARTY_NOTICES.md for the Android component list and links. See the
+repository root NOTICE and docs/third_party_notices.md for the complete desktop
+distribution notices.
+
+MODEL WEIGHTS AND LICENSING
+---------------------------
+The production model weights are distributed as part of this AGPL-3.0-only
+project. Ultralytics' AGPL terms and its separate commercial-license option
+apply to the Ultralytics lineage. If you cannot comply with AGPL-3.0, obtain an
+appropriate commercial license from Ultralytics before redistributing or
+commercially deploying the weights. This project does not grant such a license.
+
+SAMPLE IMAGES
+-------------
+The sample images in saudiplate-sdk/src/androidTest/assets/ are real source
+images used for documentation and testing. They are not relicensed under the
+AGPL. Review source rights, privacy, and applicable law before redistributing
+them.
+
+TRADEMARKS
+----------
+"SaudiPlate" is a project name. Third-party names and marks belong to their
+respective owners. No endorsement is implied.

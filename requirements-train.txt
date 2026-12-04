@@ -1,0 +1,7 @@
+-r requirements.txt
+torch>=2.0
+torchvision>=0.15
+ultralytics>=8.3
+pyyaml>=6.0
+onnx>=1.16
+onnxruntime>=1.17

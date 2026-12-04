@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SaudiPlate Sample</string>
+    <string name="pick_image">Pick from gallery</string>
+    <string name="start_live">Start live camera</string>
+    <string name="stop_live">Stop live camera</string>
+    <string name="capture_photo">Take a photo</string>
+    <string name="result_placeholder">Pick a plate image or start the live camera.\n\nاختر صورة لوحة أو ابدأ الكاميرا المباشرة.</string>
+    <string name="no_plate">No Saudi plate found. Try a sharper, closer, well-lit image.\n\nلم يتم العثور على لوحة سعودية واضحة. جرّب صورة أقرب وأكثر وضوحاً وإضاءة.</string>
+    <string name="camera_permission_needed">Camera permission is required for live analysis.\n\nإذن الكاميرا مطلوب للتحليل المباشر.</string>
+    <string name="camera_error">Could not start the camera: %1$s</string>
+    <string name="processing">Reading…</string>
+</resources>

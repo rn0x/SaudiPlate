@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="280" viewBox="0 0 1240 280">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect width="1240" height="280" fill="#f6f8fa"/>
+<text x="40" y="44" font-family="Segoe UI, Arial" font-size="23" font-weight="700" fill="#24292f">SaudiPlate inference pipeline</text>
+<text x="40" y="72" font-family="Segoe UI, Arial" font-size="15" fill="#57606a">One full-scene image → one structured plate reading. The heavy work is two small ONNX models.</text>
+<g font-family="Segoe UI, Arial">
+<rect x="40" y="112" width="170" height="86" rx="12" fill="#ffffff" stroke="#2f81f7" stroke-width="2"/>
+<text x="125" y="147" text-anchor="middle" font-size="16" font-weight="700" fill="#24292f">Image / frame</text>
+<text x="125" y="171" text-anchor="middle" font-size="13" fill="#57606a">BGR or RGB</text>
+<line x1="210" y1="155" x2="280" y2="155" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="290" y="112" width="200" height="86" rx="12" fill="#ffffff" stroke="#2f81f7" stroke-width="2"/>
+<text x="390" y="147" text-anchor="middle" font-size="16" font-weight="700" fill="#24292f">Plate detector</text>
+<text x="390" y="171" text-anchor="middle" font-size="13" fill="#57606a">YOLOv8n · 640 · 1 class</text>
+<line x1="490" y1="155" x2="560" y2="155" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="570" y="112" width="220" height="86" rx="12" fill="#ffffff" stroke="#bf8700" stroke-width="2"/>
+<text x="680" y="147" text-anchor="middle" font-size="16" font-weight="700" fill="#24292f">Plate crop</text>
+<text x="680" y="171" text-anchor="middle" font-size="13" fill="#57606a">deskew · rotate · resize</text>
+<line x1="790" y1="155" x2="860" y2="155" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="870" y="112" width="210" height="86" rx="12" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
+<text x="975" y="147" text-anchor="middle" font-size="16" font-weight="700" fill="#24292f">Character detector</text>
+<text x="975" y="171" text-anchor="middle" font-size="13" fill="#57606a">27 Latin symbols · 640</text>
+<line x1="1080" y1="155" x2="1135" y2="155" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1140" y="112" width="70" height="86" rx="12" fill="#1f883d" stroke="#1f883d"/>
+<text x="1175" y="151" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">JSON</text>
+<text x="1175" y="174" text-anchor="middle" font-size="11" fill="#d7f5df">read</text>
+<text x="40" y="238" font-size="13" fill="#57606a">Saudi parser → digits · letters · Latin transliteration · Arabic display form · confidence · validity reason.</text>
+</g></svg>

@@ -1,0 +1,19 @@
+# Gradle / Android build output
+.gradle/
+.kotlin/
+build/
+app/build/
+engine/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local paths and release signing — never commit these
+local.properties
+keystore.properties
+keystore/
+
+# IDE
+.idea/
+*.iml
+*.hprof

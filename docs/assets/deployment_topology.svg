@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="480" viewBox="0 0 1240 480">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect width="1240" height="480" fill="#f6f8fa"/>
+<text x="40" y="44" font-family="Segoe UI, Arial" font-size="23" font-weight="700" fill="#24292f">Deployment topology</text>
+<text x="40" y="72" font-family="Segoe UI, Arial" font-size="15" fill="#57606a">The same ONNX files run on a PC today and on an ARM SBC later. No PyTorch is needed at inference time.</text>
+<g font-family="Segoe UI, Arial">
+<rect x="40" y="115" width="200" height="115" rx="14" fill="#ffffff" stroke="#2f81f7" stroke-width="2"/>
+<text x="140" y="153" text-anchor="middle" font-size="17" font-weight="700" fill="#24292f">Image or camera</text>
+<text x="140" y="180" text-anchor="middle" font-size="13" fill="#57606a">file · webcam · RTSP</text>
+<text x="140" y="204" text-anchor="middle" font-size="13" fill="#57606a">OpenCV decode</text>
+<line x1="240" y1="172" x2="310" y2="172" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="320" y="105" width="300" height="135" rx="14" fill="#ffffff" stroke="#1f883d" stroke-width="2"/>
+<text x="470" y="143" text-anchor="middle" font-size="17" font-weight="700" fill="#24292f">ONNX Runtime · CPU</text>
+<text x="470" y="170" text-anchor="middle" font-size="13" fill="#57606a">INT8 plate + INT8 character</text>
+<text x="470" y="194" text-anchor="middle" font-size="13" fill="#57606a">fixed 640 input · 4 threads</text>
+<text x="470" y="218" text-anchor="middle" font-size="13" fill="#57606a">no GPU required</text>
+<line x1="620" y1="172" x2="690" y2="172" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="700" y="105" width="220" height="135" rx="14" fill="#ffffff" stroke="#bf8700" stroke-width="2"/>
+<text x="810" y="143" text-anchor="middle" font-size="17" font-weight="700" fill="#24292f">Application</text>
+<text x="810" y="170" text-anchor="middle" font-size="13" fill="#57606a">CLI · FastAPI · Python</text>
+<text x="810" y="194" text-anchor="middle" font-size="13" fill="#57606a">Saudi format parser</text>
+<text x="810" y="218" text-anchor="middle" font-size="13" fill="#57606a">validity + reason</text>
+<line x1="920" y1="172" x2="990" y2="172" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1000" y="105" width="200" height="135" rx="14" fill="#8250df" stroke="#8250df"/>
+<text x="1100" y="146" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Structured result</text>
+<text x="1100" y="174" text-anchor="middle" font-size="13" fill="#f0e8ff">Latin + Arabic</text>
+<text x="1100" y="198" text-anchor="middle" font-size="13" fill="#f0e8ff">confidence + bbox</text>
+<text x="1100" y="222" text-anchor="middle" font-size="13" fill="#f0e8ff">JSON / annotated image</text>
+<rect x="40" y="300" width="560" height="130" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+<text x="62" y="334" font-size="16" font-weight="700" fill="#24292f">PC first</text>
+<text x="62" y="362" font-size="14" fill="#57606a">Windows / Linux · Python 3.10+ · onnxruntime · opencv-python</text>
+<text x="62" y="388" font-size="14" fill="#57606a">FastAPI service or batch CLI; ~15 FPS end-to-end on the reference CPU.</text>
+<text x="62" y="414" font-size="14" fill="#57606a">Use the accuracy bundle when speed is not the constraint.</text>
+<rect x="640" y="300" width="560" height="130" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+<text x="662" y="334" font-size="16" font-weight="700" fill="#24292f">Orange Pi / ARM later</text>
+<text x="662" y="362" font-size="14" fill="#57606a">ARM64 Linux · onnxruntime CPU · INT8 models · 4 threads</text>
+<text x="662" y="388" font-size="14" fill="#57606a">Measure on the target board; do not assume laptop latency.</text>
+<text x="662" y="414" font-size="14" fill="#57606a">Keep the same preprocessing and character order for parity.</text>
+</g></svg>

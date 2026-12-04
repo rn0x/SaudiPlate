@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="560" viewBox="0 0 1360 560">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect width="1360" height="560" fill="#f6f8fa"/>
+<text x="40" y="44" font-family="Segoe UI, Arial" font-size="23" font-weight="700" fill="#24292f">YOLOv8n detector architecture</text>
+<text x="40" y="72" font-family="Segoe UI, Arial" font-size="15" fill="#57606a">The plate and character models share the same small anchor-free detector family. Only the output width changes.</text>
+<g font-family="Segoe UI, Arial">
+<rect x="40" y="150" width="150" height="150" rx="14" fill="#ffffff" stroke="#2f81f7" stroke-width="2"/>
+<text x="115" y="198" text-anchor="middle" font-size="17" font-weight="700" fill="#24292f">Input</text>
+<text x="115" y="226" text-anchor="middle" font-size="14" fill="#57606a">640 × 640 × 3</text>
+<text x="115" y="250" text-anchor="middle" font-size="12" fill="#57606a">letterboxed</text>
+<line x1="190" y1="225" x2="255" y2="225" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="265" y="120" width="260" height="210" rx="14" fill="#ffffff" stroke="#2f81f7" stroke-width="2"/>
+<text x="395" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="#24292f">Backbone</text>
+<text x="395" y="190" text-anchor="middle" font-size="13" fill="#57606a">Conv · C2f · SPPF</text>
+<text x="395" y="216" text-anchor="middle" font-size="13" fill="#57606a">stride 8 / 16 / 32 features</text>
+<text x="395" y="242" text-anchor="middle" font-size="13" fill="#57606a">3.0–3.1 M parameters</text>
+<text x="395" y="268" text-anchor="middle" font-size="13" fill="#57606a">73 fused layers</text>
+<line x1="525" y1="225" x2="590" y2="225" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="600" y="120" width="240" height="210" rx="14" fill="#ffffff" stroke="#bf8700" stroke-width="2"/>
+<text x="720" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="#24292f">Neck</text>
+<text x="720" y="190" text-anchor="middle" font-size="13" fill="#57606a">PAN-FPN</text>
+<text x="720" y="216" text-anchor="middle" font-size="13" fill="#57606a">multi-scale fusion</text>
+<text x="720" y="242" text-anchor="middle" font-size="13" fill="#57606a">P3 · P4 · P5</text>
+<line x1="840" y1="225" x2="905" y2="225" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="915" y="120" width="250" height="210" rx="14" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
+<text x="1040" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="#24292f">Anchor-free head</text>
+<text x="1040" y="190" text-anchor="middle" font-size="13" fill="#57606a">decoupled classification</text>
+<text x="1040" y="216" text-anchor="middle" font-size="13" fill="#57606a">+ box regression</text>
+<text x="1040" y="242" text-anchor="middle" font-size="13" fill="#57606a">8400 candidates</text>
+<line x1="1165" y1="225" x2="1225" y2="225" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1235" y="112" width="90" height="226" rx="12" fill="#1f883d"/>
+<text x="1280" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Output</text>
+<text x="1280" y="207" text-anchor="middle" font-size="12" fill="#d7f5df">1 × 5 ×</text>
+<text x="1280" y="226" text-anchor="middle" font-size="12" fill="#d7f5df">8400</text>
+<text x="1280" y="260" text-anchor="middle" font-size="12" fill="#d7f5df">plate</text>
+<text x="1280" y="302" text-anchor="middle" font-size="12" fill="#d7f5df">1 × 31 ×</text>
+<text x="1280" y="321" text-anchor="middle" font-size="12" fill="#d7f5df">8400</text>
+<text x="1280" y="340" text-anchor="middle" font-size="12" fill="#d7f5df">chars</text>
+</g>
+<rect x="40" y="390" width="1240" height="120" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+<text x="62" y="424" font-family="Segoe UI, Arial" font-size="15" font-weight="700" fill="#24292f">Why this shape works on CPU</text>
+<text x="62" y="454" font-family="Segoe UI, Arial" font-size="14" fill="#57606a">The detector is small enough for a laptop or SBC, while the two-stage crop keeps the character model focused on text instead of the whole scene.</text>
+<text x="62" y="480" font-family="Segoe UI, Arial" font-size="14" fill="#57606a">INT8 quantization cuts the model size roughly in half and brings end-to-end CPU latency to about 65 ms on the reference machine.</text>
+</svg>

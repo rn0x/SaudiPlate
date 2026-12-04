@@ -1,0 +1,522 @@
+{
+  "schema": "saudiplate-benchmark/sbc/v1",
+  "generated_utc": "2026-11-30T14:50:00Z",
+  "board": {
+    "name": "Orange Pi Zero 2W",
+    "soc": "Allwinner H618",
+    "cpu": "4x ARM Cortex-A53, up to 1416 MHz",
+    "ram_gib": 3.8,
+    "os": "Armbian 26.11.0-trunk.130 trixie",
+    "kernel": "6.18.63-current-sunxi64",
+    "arch": "aarch64",
+    "python": "3.13.5",
+    "onnxruntime": "1.32.0",
+    "opencv": "5.1.0",
+    "numpy": "2.5.5",
+    "cooling": "passive, no fan; ambient temperature not controlled",
+    "governor": "performance during the run; ondemand restored afterwards"
+  },
+  "benchmark": {
+    "images": 30,
+    "image_set": "first 30 files by filename from the local data/full/plate_det/images/test split",
+    "runs": 30,
+    "warmup": 2,
+    "plate_imgsz": 640,
+    "char_imgsz": 640,
+    "char_scales": [
+      640
+    ],
+    "threads": [
+      1,
+      2,
+      4
+    ],
+    "execution_provider": "CPUExecutionProvider",
+    "statistic": "median and p95 over 30 runs; stage timing excludes the parser",
+    "cooldown": "30 seconds between stage runs"
+  },
+  "stage_results": {
+    "production": {
+      "1": {
+        "stage": {
+          "device": "CPU",
+          "providers": [
+            "CPUExecutionProvider"
+          ],
+          "char_providers": [
+            "CPUExecutionProvider"
+          ],
+          "plate_model": "models/production/plate_det.onnx",
+          "char_model": "models/production/char_det.onnx",
+          "char_model_alt": null,
+          "plate_imgsz": 640,
+          "char_imgsz": 640,
+          "char_scales": [
+            640
+          ],
+          "images": 30,
+          "n": 30,
+          "plate_only": {
+            "mean_ms": 1804.0,
+            "median_ms": 1802.93,
+            "p95_ms": 1805.55,
+            "min_ms": 1801.05,
+            "max_ms": 1836.01,
+            "fps": 0.55
+          },
+          "char_only": {
+            "mean_ms": 1708.12,
+            "median_ms": 1706.78,
+            "p95_ms": 1715.8,
+            "min_ms": 1704.49,
+            "max_ms": 1745.94,
+            "fps": 0.59
+          },
+          "char_tta": {
+            "mean_ms": 3415.34,
+            "median_ms": 3412.22,
+            "p95_ms": 3451.32,
+            "min_ms": 3407.55,
+            "max_ms": 3451.76,
+            "fps": 0.29
+          },
+          "end_to_end": {
+            "mean_ms": 3512.12,
+            "median_ms": 3509.85,
+            "p95_ms": 3548.88,
+            "min_ms": 3507.23,
+            "max_ms": 3551.81,
+            "fps": 0.28
+          },
+          "end_to_end_tta": {
+            "mean_ms": 5219.34,
+            "median_ms": 5215.56,
+            "p95_ms": 5254.26,
+            "min_ms": 5211.31,
+            "max_ms": 5257.67,
+            "fps": 0.19
+          }
+        },
+        "thermal": {
+          "before_c": 63.0,
+          "after_c": 68.26,
+          "max_c": 68.83,
+          "freq_before_mhz": 1416.0,
+          "freq_after_mhz": 1416.0,
+          "started_utc": "2026-11-30T14:28:08Z",
+          "finished_utc": "2026-11-30T14:30:56Z"
+        }
+      },
+      "2": {
+        "stage": {
+          "device": "CPU",
+          "providers": [
+            "CPUExecutionProvider"
+          ],
+          "char_providers": [
+            "CPUExecutionProvider"
+          ],
+          "plate_model": "models/production/plate_det.onnx",
+          "char_model": "models/production/char_det.onnx",
+          "char_model_alt": null,
+          "plate_imgsz": 640,
+          "char_imgsz": 640,
+          "char_scales": [
+            640
+          ],
+          "images": 30,
+          "n": 30,
+          "plate_only": {
+            "mean_ms": 993.64,
+            "median_ms": 993.52,
+            "p95_ms": 996.75,
+            "min_ms": 991.4,
+            "max_ms": 996.91,
+            "fps": 1.01
+          },
+          "char_only": {
+            "mean_ms": 948.3,
+            "median_ms": 948.27,
+            "p95_ms": 949.87,
+            "min_ms": 945.38,
+            "max_ms": 951.01,
+            "fps": 1.05
+          },
+          "char_tta": {
+            "mean_ms": 1895.31,
+            "median_ms": 1895.27,
+            "p95_ms": 1899.04,
+            "min_ms": 1890.25,
+            "max_ms": 1900.45,
+            "fps": 0.53
+          },
+          "end_to_end": {
+            "mean_ms": 1941.94,
+            "median_ms": 1941.68,
+            "p95_ms": 1944.95,
+            "min_ms": 1938.9,
+            "max_ms": 1946.37,
+            "fps": 0.51
+          },
+          "end_to_end_tta": {
+            "mean_ms": 2888.95,
+            "median_ms": 2889.0,
+            "p95_ms": 2894.19,
+            "min_ms": 2883.77,
+            "max_ms": 2894.91,
+            "fps": 0.35
+          }
+        },
+        "thermal": {
+          "before_c": 63.0,
+          "after_c": 75.15,
+          "max_c": 77.01,
+          "freq_before_mhz": 1416.0,
+          "freq_after_mhz": 1416.0,
+          "started_utc": "2026-11-30T14:31:26Z",
+          "finished_utc": "2026-11-30T14:33:00Z"
+        }
+      },
+      "4": {
+        "stage": {
+          "device": "CPU",
+          "providers": [
+            "CPUExecutionProvider"
+          ],
+          "char_providers": [
+            "CPUExecutionProvider"
+          ],
+          "plate_model": "models/production/plate_det.onnx",
+          "char_model": "models/production/char_det.onnx",
+          "char_model_alt": null,
+          "plate_imgsz": 640,
+          "char_imgsz": 640,
+          "char_scales": [
+            640
+          ],
+          "images": 30,
+          "n": 30,
+          "plate_only": {
+            "mean_ms": 733.79,
+            "median_ms": 733.39,
+            "p95_ms": 754.68,
+            "min_ms": 703.51,
+            "max_ms": 755.14,
+            "fps": 1.36
+          },
+          "char_only": {
+            "mean_ms": 721.39,
+            "median_ms": 719.37,
+            "p95_ms": 751.25,
+            "min_ms": 703.5,
+            "max_ms": 751.29,
+            "fps": 1.39
+          },
+          "char_tta": {
+            "mean_ms": 1309.72,
+            "median_ms": 1307.35,
+            "p95_ms": 1333.84,
+            "min_ms": 1286.9,
+            "max_ms": 1352.19,
+            "fps": 0.76
+          },
+          "end_to_end": {
+            "mean_ms": 1455.18,
+            "median_ms": 1455.24,
+            "p95_ms": 1480.28,
+            "min_ms": 1418.25,
+            "max_ms": 1487.97,
+            "fps": 0.69
+          },
+          "end_to_end_tta": {
+            "mean_ms": 2043.51,
+            "median_ms": 2042.81,
+            "p95_ms": 2068.3,
+            "min_ms": 2006.33,
+            "max_ms": 2088.87,
+            "fps": 0.49
+          }
+        },
+        "thermal": {
+          "before_c": 64.78,
+          "after_c": 85.84,
+          "max_c": 87.78,
+          "freq_before_mhz": 1416.0,
+          "freq_after_mhz": 1416.0,
+          "started_utc": "2026-11-30T14:33:30Z",
+          "finished_utc": "2026-11-30T14:34:37Z"
+        }
+      }
+    },
+    "accuracy": {
+      "1": {
+        "stage": {
+          "device": "CPU",
+          "providers": [
+            "CPUExecutionProvider"
+          ],
+          "char_providers": [
+            "CPUExecutionProvider"
+          ],
+          "plate_model": "models/accuracy/plate_det.onnx",
+          "char_model": "models/accuracy/char_det.onnx",
+          "char_model_alt": null,
+          "plate_imgsz": 640,
+          "char_imgsz": 640,
+          "char_scales": [
+            640
+          ],
+          "images": 30,
+          "n": 30,
+          "plate_only": {
+            "mean_ms": 2547.53,
+            "median_ms": 2544.84,
+            "p95_ms": 2584.52,
+            "min_ms": 2541.84,
+            "max_ms": 2590.42,
+            "fps": 0.39
+          },
+          "char_only": {
+            "mean_ms": 2437.58,
+            "median_ms": 2436.82,
+            "p95_ms": 2442.39,
+            "min_ms": 2434.05,
+            "max_ms": 2453.52,
+            "fps": 0.41
+          },
+          "char_tta": {
+            "mean_ms": 4873.62,
+            "median_ms": 4872.02,
+            "p95_ms": 4880.21,
+            "min_ms": 4868.19,
+            "max_ms": 4898.02,
+            "fps": 0.21
+          },
+          "end_to_end": {
+            "mean_ms": 4985.12,
+            "median_ms": 4981.83,
+            "p95_ms": 5020.19,
+            "min_ms": 4977.59,
+            "max_ms": 5029.87,
+            "fps": 0.2
+          },
+          "end_to_end_tta": {
+            "mean_ms": 7421.16,
+            "median_ms": 7417.27,
+            "p95_ms": 7455.98,
+            "min_ms": 7413.17,
+            "max_ms": 7464.65,
+            "fps": 0.13
+          }
+        },
+        "thermal": {
+          "before_c": 68.02,
+          "after_c": 71.75,
+          "max_c": 74.1,
+          "freq_before_mhz": 1416.0,
+          "freq_after_mhz": 1416.0,
+          "started_utc": "2026-11-30T14:35:07Z",
+          "finished_utc": "2026-11-30T14:39:05Z"
+        }
+      },
+      "2": {
+        "stage": {
+          "device": "CPU",
+          "providers": [
+            "CPUExecutionProvider"
+          ],
+          "char_providers": [
+            "CPUExecutionProvider"
+          ],
+          "plate_model": "models/accuracy/plate_det.onnx",
+          "char_model": "models/accuracy/char_det.onnx",
+          "char_model_alt": null,
+          "plate_imgsz": 640,
+          "char_imgsz": 640,
+          "char_scales": [
+            640
+          ],
+          "images": 30,
+          "n": 30,
+          "plate_only": {
+            "mean_ms": 1380.42,
+            "median_ms": 1378.81,
+            "p95_ms": 1388.36,
+            "min_ms": 1376.75,
+            "max_ms": 1422.51,
+            "fps": 0.72
+          },
+          "char_only": {
+            "mean_ms": 1323.71,
+            "median_ms": 1322.35,
+            "p95_ms": 1325.61,
+            "min_ms": 1320.69,
+            "max_ms": 1358.83,
+            "fps": 0.76
+          },
+          "char_tta": {
+            "mean_ms": 2644.41,
+            "median_ms": 2643.25,
+            "p95_ms": 2647.39,
+            "min_ms": 2640.6,
+            "max_ms": 2678.78,
+            "fps": 0.38
+          },
+          "end_to_end": {
+            "mean_ms": 2704.13,
+            "median_ms": 2701.13,
+            "p95_ms": 2744.89,
+            "min_ms": 2698.57,
+            "max_ms": 2747.19,
+            "fps": 0.37
+          },
+          "end_to_end_tta": {
+            "mean_ms": 4024.83,
+            "median_ms": 4022.04,
+            "p95_ms": 4066.15,
+            "min_ms": 4018.87,
+            "max_ms": 4067.14,
+            "fps": 0.25
+          }
+        },
+        "thermal": {
+          "before_c": 65.75,
+          "after_c": 78.88,
+          "max_c": 79.93,
+          "freq_before_mhz": 1416.0,
+          "freq_after_mhz": 1416.0,
+          "started_utc": "2026-11-30T14:39:35Z",
+          "finished_utc": "2026-11-30T14:41:45Z"
+        }
+      },
+      "4": {
+        "stage": {
+          "device": "CPU",
+          "providers": [
+            "CPUExecutionProvider"
+          ],
+          "char_providers": [
+            "CPUExecutionProvider"
+          ],
+          "plate_model": "models/accuracy/plate_det.onnx",
+          "char_model": "models/accuracy/char_det.onnx",
+          "char_model_alt": null,
+          "plate_imgsz": 640,
+          "char_imgsz": 640,
+          "char_scales": [
+            640
+          ],
+          "images": 30,
+          "n": 30,
+          "plate_only": {
+            "mean_ms": 957.52,
+            "median_ms": 957.71,
+            "p95_ms": 978.55,
+            "min_ms": 930.96,
+            "max_ms": 986.47,
+            "fps": 1.04
+          },
+          "char_only": {
+            "mean_ms": 947.94,
+            "median_ms": 945.23,
+            "p95_ms": 981.59,
+            "min_ms": 920.06,
+            "max_ms": 999.0,
+            "fps": 1.05
+          },
+          "char_tta": {
+            "mean_ms": 1765.92,
+            "median_ms": 1760.78,
+            "p95_ms": 1816.95,
+            "min_ms": 1730.67,
+            "max_ms": 1835.67,
+            "fps": 0.57
+          },
+          "end_to_end": {
+            "mean_ms": 1905.46,
+            "median_ms": 1898.99,
+            "p95_ms": 1940.25,
+            "min_ms": 1872.86,
+            "max_ms": 1977.05,
+            "fps": 0.52
+          },
+          "end_to_end_tta": {
+            "mean_ms": 2723.44,
+            "median_ms": 2719.49,
+            "p95_ms": 2767.22,
+            "min_ms": 2689.31,
+            "max_ms": 2795.0,
+            "fps": 0.37
+          }
+        },
+        "thermal": {
+          "before_c": 67.62,
+          "after_c": 91.27,
+          "max_c": 91.35,
+          "freq_before_mhz": 1416.0,
+          "freq_after_mhz": 1416.0,
+          "started_utc": "2026-11-30T14:42:15Z",
+          "finished_utc": "2026-11-30T14:43:43Z"
+        }
+      }
+    }
+  },
+  "full_reader_results": {
+    "threads": 4,
+    "runs": 30,
+    "warmup": 2,
+    "production": {
+      "models": "models/production",
+      "threads": 4,
+      "images": 30,
+      "n": 30,
+      "warmup": 2,
+      "full_reader": {
+        "mean_ms": 1541.21,
+        "median_ms": 1442.76,
+        "p95_ms": 2612.05,
+        "min_ms": 1414.3,
+        "max_ms": 2676.39,
+        "fps": 0.65
+      },
+      "plates_per_image": 1,
+      "thermal_before_c": 71.26,
+      "thermal_after_c": 89.24,
+      "thermal_max_c": 89.24,
+      "freq_before_mhz": 1416.0,
+      "freq_after_mhz": 1416.0,
+      "freq_min_mhz": 1416.0,
+      "freq_max_mhz": 1416.0
+    },
+    "accuracy": {
+      "models": "models/accuracy",
+      "threads": 4,
+      "images": 30,
+      "n": 30,
+      "warmup": 2,
+      "full_reader": {
+        "mean_ms": 2073.38,
+        "median_ms": 1908.85,
+        "p95_ms": 3538.53,
+        "min_ms": 1864.26,
+        "max_ms": 3546.2,
+        "fps": 0.48
+      },
+      "plates_per_image": 1,
+      "thermal_before_c": 70.21,
+      "thermal_after_c": 80.41,
+      "thermal_max_c": 89.32,
+      "freq_before_mhz": 1416.0,
+      "freq_after_mhz": 1416.0,
+      "freq_min_mhz": 1416.0,
+      "freq_max_mhz": 1416.0
+    },
+    "note": "SaudiPlateReader.read(), including character fallback and parsing. A small number of images trigger a retry/fallback path and form the p95 tail."
+  },
+  "notes": [
+    "The stage benchmark uses scripts/benchmark.py and measures plate detection plus the first character pass.",
+    "The full-reader benchmark uses scripts/benchmark_reader.py and includes parsing and fallback logic.",
+    "Peak thermal-zone readings reached 91.3 C on the accuracy bundle at 4 threads; the reported CPU frequency was still 1416 MHz at the end of each stage run.",
+    "Small ARM boards vary with cooling, enclosure, power supply, and ambient temperature. Treat these numbers as a board-specific reference, not a universal ARM result."
+  ]
+}
